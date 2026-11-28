@@ -1,3 +1,6 @@
+let humanScore = 0
+let computerScore = 0
+
 /* Initialize function with value num1
 Initialize number generator and attach to num1
 Write if else statement
@@ -36,8 +39,6 @@ function getHumanChoice(choice) {
   } else if (choice === "Scissor" || choice === "Scissors") {
     return "Scissors"
   } else {
-    return "Not a valid choiceß"
+    return "Not a valid choice"
   }
-}
-
-console.log(getHumanChoice())
+}  

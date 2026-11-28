@@ -51,5 +51,33 @@ Increment the humanScore or ComputerScore varaible absed on the round winner
 */
 
 function playRound(humanChoice, computerChoice) {
-    
+  humanChoice = humanChoice.lowerCaseTo
+  if (humanChoice === "rock" && computerChoice === "Rock") {
+    console.log("DRAW!")
+  } else if (humanChoice === "rock" && computerChoice === "Paper") {
+    console.log("You lose!")
+  } else if (humanChoice === "rock" && computerChoice === "Scissors") {
+    console.log("You've done it! You win!")
+  }
+  
+  if (humanChoice === "paper" && computerChoice === "Paper") {
+    console.log("DRAW!")
+  } else if (humanChoice === "paper" && computerChoice === "Scissors") {
+    console.log("You lose!")
+  } else if (humanChoice === "paper" && computerChoice === "Rock") {
+    console.log("You've done it! You win!")
+  }
+  
+  if (humanChoice === "scissors" && computerChoice === "Scissors") {
+    console.log("DRAW!")
+  } else if (humanChoice === "scissors" && computerChoice === "Rock") {
+    console.log("You lose!")
+  } else if (humanChoice === "scissors" && computerChoice === "Paper") {
+    console.log("You've done it! you win!")
+  }
 }
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection)

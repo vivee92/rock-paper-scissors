@@ -18,13 +18,26 @@ function getComputerChoice(num1) {
 }
 
 
-/*
-
+/* Initialize function with choice variable to get users choice
+Create prompt to ask user if they choose rock, paper, or scissors
+Write if else statement and assign users choice to choice variable
+If Rock assign to choice varaible
+If Paper assign to choice variable
+If Scissor/Scissors assign to choice variable
+If user types anything else return "Not a valid option"
 */
 
 function getHumanChoice(choice) {
-  prompt("Which do you choose? Rock, Paper, or Scissors")
+  choice = prompt("Which do you choose? Rock, Paper, or Scissors")
+  if (choice === "Rock") {
+    return "Rock"
+  } else if (choice === "Paper") {
+    return "Paper"
+  } else if (choice === "Scissor" || choice === "Scissors") {
+    return "Scissors"
+  } else {
+    return "Not a valid choiceß"
+  }
 }
 
-
-getHumanChoice()
+console.log(getHumanChoice())

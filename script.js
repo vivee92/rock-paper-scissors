@@ -12,11 +12,11 @@ If randomly generated number is 67 or greater return the string Rock
 function getComputerChoice(num1) {
     num1 = Math.floor(Math.random() * 100) + 1
     if (num1 <= 33) {
-        return 'Rock'
+        return 'rock'
     } else if (num1 >= 34 && num1 <= 66) {
-        return 'Paper'
+        return 'paper'
     } else {
-        return 'Scissors'
+        return 'scissors'
     }
 }
 
@@ -33,11 +33,11 @@ If user types anything else return "Not a valid option"
 function getHumanChoice(choice) {
   choice = prompt("Which do you choose? Rock, Paper, or Scissors")
   if (choice === "Rock") {
-    return "Rock"
+    return "rock"
   } else if (choice === "Paper") {
-    return "Paper"
+    return "paper"
   } else if (choice === "Scissor" || choice === "Scissors") {
-    return "Scissors"
+    return "scissors"
   } else {
     return "Not a valid choice"
   }
@@ -51,29 +51,17 @@ Increment the humanScore or ComputerScore varaible absed on the round winner
 */
 
 function playRound(humanChoice, computerChoice) {
-  humanChoice = humanChoice.lowerCaseTo
-  if (humanChoice === "rock" && computerChoice === "Rock") {
-    console.log("DRAW!")
-  } else if (humanChoice === "rock" && computerChoice === "Paper") {
-    console.log("You lose!")
-  } else if (humanChoice === "rock" && computerChoice === "Scissors") {
-    console.log("You've done it! You win!")
-  }
+  const human = humanChoice.toLowerCase()
   
-  if (humanChoice === "paper" && computerChoice === "Paper") {
-    console.log("DRAW!")
-  } else if (humanChoice === "paper" && computerChoice === "Scissors") {
-    console.log("You lose!")
-  } else if (humanChoice === "paper" && computerChoice === "Rock") {
-    console.log("You've done it! You win!")
-  }
-  
-  if (humanChoice === "scissors" && computerChoice === "Scissors") {
-    console.log("DRAW!")
-  } else if (humanChoice === "scissors" && computerChoice === "Rock") {
-    console.log("You lose!")
-  } else if (humanChoice === "scissors" && computerChoice === "Paper") {
-    console.log("You've done it! you win!")
+  if (human === computerChoice) {
+    console.log(`You both chose ${human}! It's a draw!`)
+  } else if (
+            (human === 'scissors' && computerChoice === "paper") ||
+            (human === 'rock' && computerChoice === "scissors") || 
+            (human === "paper" && computerChoice === "rock")) {
+      console.log(`You chose ${human} and the computer chose ${computerChoice}. You win!`)
+  } else {
+      console.log(`Oh no! ${human} was not the right choice. You lose!`)
   }
 }
 
@@ -81,3 +69,6 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection)
+
+console.log(humanSelection)
+console.log(computerSelection)

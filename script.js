@@ -50,25 +50,33 @@ Write code for the function to console.log a string value representing the winne
 Increment the humanScore or ComputerScore varaible absed on the round winner
 */
 
-function playRound(humanChoice, computerChoice) {
-  const human = humanChoice.toLowerCase()
+function playGame() {
+
+  function playRound(humanChoice, computerChoice) {
+    const human = humanChoice.toLowerCase()
   
-  if (human === computerChoice) {
-    console.log(`You both chose ${human}! It's a draw!`)
-  } else if (
-            (human === 'scissors' && computerChoice === "paper") ||
-            (human === 'rock' && computerChoice === "scissors") || 
-            (human === "paper" && computerChoice === "rock")) {
-      console.log(`You chose ${human} and the computer chose ${computerChoice}. You win!`)
-  } else {
-      console.log(`Oh no! ${human} was not the right choice. You lose!`)
+    if (human === computerChoice) {
+      console.log(`You both chose ${human}! It's a draw!`)
+    } else if (
+              (human === 'scissors' && computerChoice === "paper") ||
+              (human === 'rock' && computerChoice === "scissors") || 
+              (human === "paper" && computerChoice === "rock")) {
+        console.log(`You chose ${human} and the computer chose ${computerChoice}. You win!`)
+        humanScore++;
+    } else {
+        console.log(`Oh no! ${human} was not the right choice. You lose!`);
+        computerScore++
+    }
   }
-}
 
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection)
 
-console.log(humanSelection)
-console.log(computerSelection)
+}
+/* create playGame function around playRound function -
+create loop to call playRound five times
+edit playRound function to add a point to whoever wins each round
+declare the winner, whoever has more points after five rounds
+*/

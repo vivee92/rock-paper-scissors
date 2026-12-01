@@ -1,5 +1,3 @@
-let humanScore = 0
-let computerScore = 0
 
 /* Initialize function with parameter num1
 Initialize number generator and attach to num1
@@ -51,32 +49,55 @@ Increment the humanScore or ComputerScore varaible absed on the round winner
 */
 
 function playGame() {
+  let humanScore = 0
+  let computerScore = 0
+  const humanSelection = getHumanChoice();
+  const computerSelection = getComputerChoice();
+
+
 
   function playRound(humanChoice, computerChoice) {
     const human = humanChoice.toLowerCase()
   
     if (human === computerChoice) {
-      console.log(`You both chose ${human}! It's a draw!`)
+      console.log(`You both chose ${human}! It's a draw! Player: ${humanScore}. Computer: ${computerScore}`)
     } else if (
               (human === 'scissors' && computerChoice === "paper") ||
               (human === 'rock' && computerChoice === "scissors") || 
               (human === "paper" && computerChoice === "rock")) {
-        console.log(`You chose ${human} and the computer chose ${computerChoice}. You win!`)
         humanScore++;
+        console.log(`You chose ${human} and the computer chose ${computerChoice}. You win! Player: ${humanScore}. Computer: ${computerScore}` )
     } else {
-        console.log(`Oh no! ${human} was not the right choice. You lose!`);
-        computerScore++
+         computerScore++
+         console.log(`Oh no! ${human} was not the right choice. You lose! Player: ${humanScore}. Computer: ${computerScore}`);
+        
     }
   }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+  playRound(getHumanChoice(), getComputerChoice());
+  playRound(getHumanChoice(), getComputerChoice());
+  playRound(getHumanChoice(), getComputerChoice());
+  playRound(getHumanChoice(), getComputerChoice());
+  playRound(getHumanChoice(), getComputerChoice())
 
-playRound(humanSelection, computerSelection)
+  console.log("---Final Results---")
+  console.log(`Human: ${humanScore}. Computer: ${computerScore}`)
 
+  if (humanScore < computerScore) {
+    console.log("Sorry!! The Computer won this time")
+  } else if (humanScore > computerScore) {
+    console.log("Good job! You beat the computer!")
+  } else {
+    console.log("DRAW!")
+  }
+
+ 
 }
 /* create playGame function around playRound function -
 create loop to call playRound five times
 edit playRound function to add a point to whoever wins each round
 declare the winner, whoever has more points after five rounds
 */
+
+playGame()
+

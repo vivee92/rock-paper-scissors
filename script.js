@@ -35,10 +35,6 @@ function playGame() {
   let computerScore = 0
   const humanSelection = getHumanChoice();
   const computerSelection = getComputerChoice();
-  /*let rock = document.querySelector('#rock');
-  let paper = document.querySelector('#paper');
-  let scissors = document.querySelector("#scissors");
-  let results = document.querySelector("#results")*/
   const buttons = document.querySelectorAll('#choices button')
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -89,17 +85,7 @@ function disableButtons() {
 }
 
 
-  /*console.log("---Final Results---")*/
 
-  /*console.log(`Human: ${humanScore}. Computer: ${computerScore}`)*/
-
-
-
- 
 }
 
-
 playGame()
-
-console.log(getHumanChoice())
-console.log(getComputerChoice())
